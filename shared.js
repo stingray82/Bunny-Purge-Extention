@@ -1,21 +1,27 @@
 const Bunny = {
-  async data() {
-    const data = await chrome.storage.local.get({ sites: [], history: [] });
-    return data;
-  },
-  normalHost(value) {
+  async data() { return Bunny.message({ type: 'GET_DATA' }); },
+  hostForUrl(value) {
     try {
-      let raw = value.trim();
-      if (!raw.includes('://')) raw = 'https://' + raw;
-      const url = new URL(raw);
-      if (!['http:', 'https:'].includes(url.protocol)) return '';
-      return url.hostname.toLowerCase().replace(/\.$/, '');
+      const url = new URL(value);
+      return ['http:', 'https:'].includes(url.protocol)
+        ? url.hostname.toLowerCase().replace(/\.$/, '') : '';
     } catch { return ''; }
   },
+  normalHost(value) {
+    if (typeof value !== 'string') return '';
+    const raw = value.trim();
+    if (!raw) return '';
+    return Bunny.hostForUrl(raw.includes('://') ? raw : 'https://' + raw);
+  },
+  validDomain(value) {
+    const host = Bunny.normalHost(value);
+    return host.length <= 253 && host.includes('.') &&
+      host.split('.').every(label => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label)) ? host : '';
+  },
+  validZone(value) { return /^[1-9]\d*$/.test(String(value)); },
   match(sites, url) {
-    let host;
-    try { host = new URL(url).hostname.toLowerCase().replace(/\.$/, ''); } catch { return null; }
-    // Longest domain wins; a site's subdomains are optional.
+    const host = Bunny.hostForUrl(url);
+    if (!host) return null;
     return [...sites].filter(site => {
       const domain = Bunny.normalHost(site.domain);
       return domain && (host === domain || (site.subdomains !== false && host.endsWith('.' + domain)));

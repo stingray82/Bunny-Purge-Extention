@@ -1,8 +1,42 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bunny Purge</title><link rel="stylesheet" href="styles.css"></head><body class="popup">
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bunny Purge</title><link rel="stylesheet" href="styles.css"></head>
+<body class="popup">
 <header class="top"><div class="logo">🐰</div><div><h1>Bunny Purge</h1><p>Fast bunny.net cache clearing</p></div></header>
-<main class="content"><div id="notice" class="toast hidden" role="status"></div>
-<section class="card"><p class="eyebrow">Current website</p><div id="currentName" class="site-title">Checking current tab…</div><div id="currentUrl" class="muted"></div><div id="currentStatus" class="status no">Not configured</div><div class="actions"><button id="purgeZone" class="btn primary" disabled>Purge entire zone</button><button id="purgeUrl" class="btn dark" disabled>Purge this URL</button></div><p class="hint">Entire zone clears all cached assets. URL purges just this page URL.</p></section>
-<section class="card"><div class="space"><p class="eyebrow" style="margin:0">Other saved websites</p><span id="count" class="pill">0 sites</span></div><label class="label" for="selectSite">Choose a site</label><select id="selectSite" class="input"></select><button id="purgeSelected" class="btn wide" style="margin-top:10px">Purge selected site's zone</button></section>
-<div class="space"><span class="muted">Shortcut: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>9</kbd> (Mac: ⌘⇧9)</span><a class="link" href="options.html" target="_blank">Manage sites ↗</a></div></main>
-<footer class="footer"><a id="shortcuts" class="link small" href="#">Edit shortcut</a><span class="muted">v1.0.0</span></footer>
-<script src="shared.js"></script><script src="popup.js"></script></body></html>
+<main class="content">
+<div id="notice" class="toast hidden" role="status" aria-live="polite"></div>
+<section class="card">
+  <p class="eyebrow">Current website</p>
+  <div id="currentName" class="site-title">Checking current tab…</div>
+  <div id="currentUrl" class="muted"></div><div id="currentKey" class="muted"></div>
+  <div id="currentStatus" class="status no">Not configured</div>
+  <div class="actions"><button id="purgeZone" class="btn primary" disabled>Purge entire zone</button><button id="purgeUrl" class="btn dark" disabled>Purge this URL</button></div>
+  <p class="hint">Entire zone clears all cached assets. URL purges just this page URL.</p>
+  <button id="quickAdd" class="btn wide top-gap hidden" type="button">Add current domain</button>
+  <form id="quickForm" class="quick-form hidden">
+    <div class="space"><strong id="quickTitle">Add current domain</strong><button id="closeQuick" class="btn compact" type="button">Cancel</button></div>
+    <div class="muted" id="addDomain"></div>
+    <label class="label" for="quickKey">Use API key</label><select id="quickKey" class="input" required></select>
+    <div id="zonePicker" class="hidden">
+      <label class="label" for="quickZone">Pull Zone</label><select id="quickZone" class="input"></select>
+    </div>
+    <div id="manualZone">
+      <label class="label" for="quickZoneId">Pull Zone ID</label><input id="quickZoneId" class="input" inputmode="numeric" pattern="[1-9][0-9]*" placeholder="e.g. 123456">
+    </div>
+    <div class="space status-line"><p id="lookupStatus" class="hint" aria-live="polite">Choose a key to look up its Pull Zones.</p><button id="findZones" class="btn compact nowrap" type="button">Find zones</button></div>
+    <label class="label" for="quickName">Site label</label><input id="quickName" class="input" required maxlength="80">
+    <label class="inline small top-gap"><input id="quickSubdomains" type="checkbox"> Match subdomains too</label>
+    <div class="actions"><button id="saveQuick" class="btn primary" type="submit">Save domain</button></div>
+  </form>
+  <p id="noKeys" class="hint hidden">Save an API key in <a class="link" href="options.html#keysSection" target="_blank">Settings</a> before adding a domain.</p>
+</section>
+<section class="card">
+  <div class="space"><p class="eyebrow no-margin">Other saved websites</p><span id="count" class="pill">0 sites</span></div>
+  <label class="label" for="selectSite">Choose a site</label><select id="selectSite" class="input"></select>
+  <button id="purgeSelected" class="btn wide top-gap" disabled>Purge selected site's zone</button>
+</section>
+<div class="space"><span class="muted">Shortcut: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>9</kbd> (Mac: ⌘⇧9)</span><a class="link" href="options.html" target="_blank">Manage sites &amp; keys ↗</a></div>
+</main>
+<footer class="footer"><a id="shortcuts" class="link small" href="#">Edit shortcut</a><span class="muted">v1.1.0</span></footer>
+<script src="shared.js"></script><script src="popup.js"></script>
+</body></html>
